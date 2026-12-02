@@ -15,6 +15,14 @@
       "description": "국가별 입찰·사업형성·건축 제도를 공식 근거와 함께 확인",
       "url": "/overseas-procurement-100/",
       "meta": "조달·건축"
+    },
+    {
+      "id": "koica-campus",
+      "repository": "https://github.com/amnotyoung/amnotyoung.github.io",
+      "title": "KOICA 성남 캠퍼스 산책",
+      "description": "정문에서 연못과 전시관까지 걸으며 사계절 풍경과 캠퍼스 일상을 체험하는 비공식 3D 투어",
+      "url": "/koica-campus/",
+      "meta": "캠퍼스 체험"
     }
   ],
   "repositories": [
@@ -98,6 +106,18 @@
           "url": "https://github.com/amnotyoung/idc-game",
           "label": "소스"
         }
+      ]
+    },
+    {
+      "id": "koica-campus",
+      "repository": "https://github.com/amnotyoung/amnotyoung.github.io",
+      "title": "KOICA 성남 캠퍼스 산책",
+      "description": "정문에서 연못과 전시관까지 걸으며 사계절 풍경과 캠퍼스 일상을 체험하는 비공식 3D 투어",
+      "url": "/koica-campus/",
+      "meta": "캠퍼스 체험",
+      "filters": [
+        "development",
+        "automation"
       ]
     }
   ]
