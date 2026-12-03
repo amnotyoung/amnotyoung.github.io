@@ -151,5 +151,30 @@
     ],
     "url": "/oos-ai-project-management/slides/",
     "repository": "https://github.com/amnotyoung/oos-ai-project-management"
+  },
+  {
+    "id": "kohi-ai-plan-review",
+    "materials": {
+      "source": ["강의자료/슬라이드", "실습자료", "실습_요청문.md", "강의자료/배포용/*.zip"]
+    },
+    "number": "07",
+    "accent": "blue",
+    "type": "실습 강의",
+    "year": "2026 · KOHI",
+    "title": "AI 사업계획서 검증 및 실무 감수",
+    "description": "동티모르 모자보건 사업을 사례로 공식 통계 API, LLM Wiki, 사업 데이터와 검증 스킬을 활용해 사업계획서를 검증하고 사람이 근거를 감수합니다.",
+    "audience": "국제보건복지·개발협력 분야 사업기획과 검토를 맡은 실무자",
+    "tags": ["사업계획 검증", "국제보건복지", "LLM Wiki", "공식 통계"],
+    "keywords": ["KOHI", "한국보건복지인재원", "동티모르", "딜리", "모자보건", "WHO", "World Bank", "SQLite", "Codex"],
+    "filters": ["work", "data"],
+    "modules": 1,
+    "slides": 39,
+    "stats": [
+      { "value": "39", "label": "slides" },
+      { "value": "9", "label": "demos" },
+      { "value": "KIT", "label": "practice" }
+    ],
+    "url": "/kohi-ai-plan-review/slides/",
+    "repository": "https://github.com/amnotyoung/kohi-ai-plan-review"
   }
 ]
