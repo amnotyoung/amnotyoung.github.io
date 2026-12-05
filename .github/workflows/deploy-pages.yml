@@ -61,10 +61,10 @@ jobs:
           node scripts/validate-view-counts.mjs
 
       - name: Configure Pages
-        uses: actions/configure-pages@v5
+        uses: actions/configure-pages@v6
 
       - name: Upload site
-        uses: actions/upload-pages-artifact@v4
+        uses: actions/upload-pages-artifact@v5
         with:
           path: ${{ runner.temp }}/public-site
 
@@ -73,7 +73,7 @@ jobs:
       - name: Deploy
         id: deployment
         continue-on-error: true
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
 
       - name: Wait before retrying the deploy
         if: steps.deployment.outcome == 'failure'
@@ -82,4 +82,4 @@ jobs:
       - name: Deploy again
         id: deployment_retry
         if: steps.deployment.outcome == 'failure'
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
