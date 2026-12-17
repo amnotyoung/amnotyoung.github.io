@@ -7,7 +7,7 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const read = path => JSON.parse(readFileSync(resolve(root, path), 'utf8'));
 const courses = read('data/courses.json');
 const { repositories } = read('data/collections.json');
-const { summaries } = read('data/home.json');
+const { summaries, practicePages = [] } = read('data/home.json');
 const escape = value => String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 const courseMeta = course => {
   const stat = ['weeks', 'chapters', 'modules', 'slides'].map(unit => course.stats?.find(stat => stat.label === unit)).find(Boolean);
@@ -16,6 +16,7 @@ const courseMeta = course => {
 };
 const records = [
   ...courses.map(course => ({...course, type:'course', label:'교육', meta:courseMeta(course)})),
+  ...practicePages.map(page => ({...page, type:'course', label:'교육'})),
   ...repositories.map(repository => ({...repository, type:'tool', label:'공개 도구'})),
 ];
 const ids = new Set();
@@ -48,4 +49,4 @@ if (process.argv.includes('--check')) {
 } else if (after !== before) {
   writeFileSync(path, after);
 }
-console.log(JSON.stringify({status:'ok', resources:records.length, courses:courses.length}));
+console.log(JSON.stringify({status:'ok', resources:records.length, courses:courses.length + practicePages.length}));

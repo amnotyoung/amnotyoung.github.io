@@ -16,7 +16,10 @@ const collections = {
     { ...resource, id: 'oda-intelligence-plugin', url: 'https://github.com/example/tool' },
   ],
 };
-const home = { summaries: { 'course-fixture': 'Teaching material' } };
+const home = {
+  summaries: { 'course-fixture': 'Teaching material' },
+  practicePages: [{ ...resource, id: 'practice-fixture', url: '/practice-fixture/' }],
+};
 const site = mkdtempSync(join(tmpdir(), 'public-catalog-'));
 try {
   for (const name of ['data','scripts','index.html','courses','open-source','development-cooperation','design-preview','sitemap.xml']) {
@@ -36,6 +39,7 @@ try {
       ['data/collections.json', 'example/game'], ['data/home.json', 'course-fixture'],
       ['data/courses.json', 'course-fixture'], ['sitemap.xml', '/courses/koica/'],
     ]) assert.equal(readFileSync(join(site, file), 'utf8').includes(marker), visible, file + ': ' + marker);
+    assert.ok(readFileSync(join(site, 'index.html'), 'utf8').includes('href="/practice-fixture/"'));
   }
   const empty = await publicCatalog(courses, collections, () => false);
   assert.deepEqual(empty, { courses: [], repositories: [], projects: [] });

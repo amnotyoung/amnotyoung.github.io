@@ -5,5 +5,15 @@
     "oda-ai-stats": "World Bank 데이터로 배우는 Python·STATA 통계 분석",
     "ai-collaboration-session1": "MCP·GitHub를 활용한 조직 협업 설계",
     "github-onboarding": "브랜치·PR·리뷰를 실습하는 GitHub 입문"
-  }
+  },
+  "practicePages": [
+    {
+      "id": "space-program-drill",
+      "title": "공간 협의실 · 박장성 자동차 실습동",
+      "description": "KOICA 사업 담당자를 위한 공간 프로그램·건축 협의 실습",
+      "url": "/space-program-drill/",
+      "meta": "건축 협의 실습",
+      "keywords": ["space program drill", "스페이스 프로그램", "개발협력"]
+    }
+  ]
 }

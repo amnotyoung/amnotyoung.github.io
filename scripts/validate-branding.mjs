@@ -7,7 +7,8 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const routes = ['/', '/courses/', '/development-cooperation/', '/open-source/'];
 const courses = JSON.parse(readFileSync(resolve(root, 'data/courses.json'), 'utf8'));
 const { projects, repositories } = JSON.parse(readFileSync(resolve(root, 'data/collections.json'), 'utf8'));
-const counts = { '/': courses.length + repositories.length, '/courses/': courses.length, '/development-cooperation/': projects.length, '/open-source/': repositories.length };
+const { practicePages = [] } = JSON.parse(readFileSync(resolve(root, 'data/home.json'), 'utf8'));
+const counts = { '/': courses.length + practicePages.length + repositories.length, '/courses/': courses.length, '/development-cooperation/': projects.length, '/open-source/': repositories.length };
 for (const route of routes) {
   const html = readFileSync(resolve(root, `.${route}index.html`), 'utf8');
   for (const required of ['/home.css?v=any-v4','/home.js?v=any-v3','/assets/any/any-logo-mono-reference.jpg','aria-controls="main-nav"','href="/"','content="#ffffff"']) {
