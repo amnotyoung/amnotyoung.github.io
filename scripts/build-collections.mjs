@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const read = path => JSON.parse(readFileSync(resolve(root, path), 'utf8'));
 const escape = value => String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
-const { summaries } = read('data/home.json');
+const { summaries, practicePages = [] } = read('data/home.json');
 const { projects, repositories } = read('data/collections.json');
 const courseUpdates = read('data/course-updates.json');
 const courses = read('data/courses.json').map(course => ({...course, updatedAt:courseUpdates[course.id]}));
@@ -23,7 +23,7 @@ const courseMeta = course => {
 };
 const catalogs = {
   courses: courses.map(course => ({...course, type:'course', meta:courseMeta(course), secondary:[{url:course.repository,label:'소스'}]})),
-  'development-cooperation': projects.map(project => ({...project,type:'project'})),
+  'development-cooperation': [...projects, ...practicePages].map(project => ({...project,type:'project'})),
   'open-source': repositories.map(repository => ({...repository,type:'repository'})),
 };
 function link(url, text) {

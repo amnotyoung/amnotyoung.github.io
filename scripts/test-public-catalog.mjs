@@ -40,6 +40,7 @@ try {
       ['data/courses.json', 'course-fixture'], ['sitemap.xml', '/courses/koica/'],
     ]) assert.equal(readFileSync(join(site, file), 'utf8').includes(marker), visible, file + ': ' + marker);
     assert.ok(readFileSync(join(site, 'index.html'), 'utf8').includes('href="/practice-fixture/"'));
+    assert.ok(readFileSync(join(site, 'development-cooperation/index.html'), 'utf8').includes('href="/practice-fixture/"'));
   }
   const empty = await publicCatalog(courses, collections, () => false);
   assert.deepEqual(empty, { courses: [], repositories: [], projects: [] });
