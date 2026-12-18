@@ -54,20 +54,22 @@ export async function publicCatalog(courses, collections, lookup = isPublic) {
     courses: await filter(courses),
     projects: await filter(collections.projects),
     repositories: await filter(collections.repositories),
+    publishedPages: collections.publishedPages ?? [],
   };
 }
 
 export function writeCatalog(site, courses, catalog, home) {
   const write = (name, data) => writeFileSync(resolve(site, 'data', name), JSON.stringify(data, null, 2) + '\n');
-  const { projects, repositories } = catalog;
+  const { projects, repositories, publishedPages = [] } = catalog;
   write('courses.json', catalog.courses);
-  write('collections.json', { projects, repositories });
-  const ids = new Set([...catalog.courses, ...projects, ...repositories].map(record => record.id));
+  write('collections.json', { publishedPages, projects, repositories });
+  const ids = new Set([...catalog.courses, ...publishedPages, ...projects, ...repositories].map(record => record.id));
   write('home.json', { ...home, summaries: Object.fromEntries(Object.entries(home.summaries).filter(([id]) => ids.has(id))) });
 
   // The preview keeps its original selection and wording, but follows the same visibility rules.
   const previewIds = new Set([
     ...catalog.courses.map(course => 'course:' + course.id),
+    ...publishedPages.filter(page => page.homeCategory === 'course').map(page => 'course:' + page.id),
     ...repositories.map(repo => 'tool:' + repo.id),
   ]);
   const previewPath = resolve(site, 'design-preview/index.html');
@@ -93,5 +95,5 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   const courses = read('courses.json');
   const catalog = await publicCatalog(courses, read('collections.json'));
   writeCatalog(site, courses, catalog, read('home.json'));
-  console.log('Public catalog:', catalog.courses.length, 'courses,', catalog.projects.length, 'projects,', catalog.repositories.length, 'repositories');
+  console.log('Public catalog:', catalog.courses.length, 'courses,', catalog.publishedPages.length + catalog.projects.length, 'projects,', catalog.repositories.length, 'repositories');
 }

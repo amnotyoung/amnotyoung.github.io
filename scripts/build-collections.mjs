@@ -6,8 +6,8 @@ import { fileURLToPath } from 'node:url';
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const read = path => JSON.parse(readFileSync(resolve(root, path), 'utf8'));
 const escape = value => String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
-const { summaries, practicePages = [] } = read('data/home.json');
-const { projects, repositories } = read('data/collections.json');
+const { summaries } = read('data/home.json');
+const { projects, repositories, publishedPages = [] } = read('data/collections.json');
 const courseUpdates = read('data/course-updates.json');
 const courses = read('data/courses.json').map(course => ({...course, updatedAt:courseUpdates[course.id]}));
 for (const { id, updatedAt } of courses) {
@@ -21,9 +21,12 @@ const courseMeta = course => {
   const stat = ['weeks', 'chapters', 'modules', 'slides'].map(unit => course.stats?.find(stat => stat.label === unit)).find(Boolean);
   return stat ? `${stat.value}${{weeks:'주 과정',chapters:'개 장',modules:'개 모듈',slides:'개 슬라이드'}[stat.label]}` : course.type;
 };
+const developmentProjects = [...publishedPages, ...projects];
+const projectIds = new Set(developmentProjects.map(project => project.id));
+const developmentTools = repositories.filter(repository => repository.filters?.includes('development') && !projectIds.has(repository.id));
 const catalogs = {
   courses: courses.map(course => ({...course, type:'course', meta:courseMeta(course), secondary:[{url:course.repository,label:'소스'}]})),
-  'development-cooperation': [...projects, ...practicePages].map(project => ({...project,type:'project'})),
+  'development-cooperation': [...developmentProjects, ...developmentTools].map(project => ({...project,type:'project'})),
   'open-source': repositories.map(repository => ({...repository,type:'repository'})),
 };
 function link(url, text) {

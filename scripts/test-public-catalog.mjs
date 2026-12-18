@@ -10,15 +10,19 @@ const root = fileURLToPath(new URL('../', import.meta.url));
 const resource = { title: 'Fixture', description: 'Catalog fixture', meta: 'Test' };
 const courses = [{ ...resource, id: 'course-fixture', type: 'Lesson', url: '/courses/koica/', repository: 'https://github.com/example/course' }];
 const collections = {
+  publishedPages: [
+    { ...resource, id: 'practice-fixture', url: '/practice-fixture/', homeCategory: 'course' },
+    { ...resource, id: 'public-map', url: '/public-map/' },
+  ],
   projects: [{ ...resource, id: 'map', url: '/oda-map-lab/', repository: 'https://github.com/example/map' }],
   repositories: [
-    { ...resource, id: 'game', url: 'https://example.org/game', secondary: [{ label: '소스', url: 'https://github.com/example/game' }] },
+    { ...resource, id: 'game', url: 'https://example.org/game', filters: ['development'], secondary: [{ label: '소스', url: 'https://github.com/example/game' }] },
+    { ...resource, id: 'map', url: 'https://github.com/example/map', filters: ['development'] },
     { ...resource, id: 'oda-intelligence-plugin', url: 'https://github.com/example/tool' },
   ],
 };
 const home = {
   summaries: { 'course-fixture': 'Teaching material' },
-  practicePages: [{ ...resource, id: 'practice-fixture', url: '/practice-fixture/' }],
 };
 const site = mkdtempSync(join(tmpdir(), 'public-catalog-'));
 try {
@@ -35,15 +39,21 @@ try {
     for (const [file, marker] of [
       ['index.html', 'tool:game'], ['index.html', 'course:course-fixture'],
       ['courses/index.html', 'course:course-fixture'], ['open-source/index.html', 'repository:game'],
-      ['development-cooperation/index.html', 'project:map'], ['design-preview/index.html', 'tool:oda-intelligence-plugin'],
+      ['development-cooperation/index.html', 'project:map'], ['development-cooperation/index.html', 'project:game'], ['design-preview/index.html', 'tool:oda-intelligence-plugin'],
       ['data/collections.json', 'example/game'], ['data/home.json', 'course-fixture'],
       ['data/courses.json', 'course-fixture'], ['sitemap.xml', '/courses/koica/'],
     ]) assert.equal(readFileSync(join(site, file), 'utf8').includes(marker), visible, file + ': ' + marker);
-    assert.ok(readFileSync(join(site, 'index.html'), 'utf8').includes('href="/practice-fixture/"'));
-    assert.ok(readFileSync(join(site, 'development-cooperation/index.html'), 'utf8').includes('href="/practice-fixture/"'));
+    const homepage = readFileSync(join(site, 'index.html'), 'utf8');
+    const development = readFileSync(join(site, 'development-cooperation/index.html'), 'utf8');
+    assert.ok(homepage.includes('href="/practice-fixture/"'));
+    assert.ok(development.includes('href="/practice-fixture/"'));
+    assert.ok(development.includes('href="/public-map/"'));
+    assert.ok(!homepage.includes('href="/public-map/"'));
+    assert.ok(!development.includes('project:oda-intelligence-plugin'));
+    assert.equal([...development.matchAll(/data-resource-id="project:map"/g)].length, visible ? 1 : 0);
   }
-  const empty = await publicCatalog(courses, collections, () => false);
-  assert.deepEqual(empty, { courses: [], repositories: [], projects: [] });
+  const empty = await publicCatalog(courses, { ...collections, publishedPages: [] }, () => false);
+  assert.deepEqual(empty, { courses: [], repositories: [], projects: [], publishedPages: [] });
   writeCatalog(site, courses, empty, home);
   for (const script of ['build-home', 'build-collections', 'validate-branding']) {
     execFileSync(process.execPath, [join(site, 'scripts', script + '.mjs')]);

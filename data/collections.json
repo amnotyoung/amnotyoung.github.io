@@ -1,13 +1,23 @@
 {
-  "projects": [
+  "publishedPages": [
     {
       "id": "map",
-      "repository": "https://github.com/amnotyoung/oda-map-lab",
       "title": "개발협력 위치정보 지도",
       "description": "해외사무소·대사관·사업·봉사단 위치 검색과 정보 보정",
       "url": "/oda-map-lab/",
       "meta": "위치정보"
     },
+    {
+      "id": "space-program-drill",
+      "title": "공간 협의실 · 박장성 자동차 실습동",
+      "description": "KOICA 사업 담당자를 위한 공간 프로그램·건축 협의 실습",
+      "url": "/space-program-drill/",
+      "meta": "건축 협의 실습",
+      "homeCategory": "course",
+      "keywords": ["space program drill", "스페이스 프로그램", "개발협력"]
+    }
+  ],
+  "projects": [
     {
       "id": "procurement",
       "repository": "https://github.com/amnotyoung/overseas-procurement-100",
@@ -44,7 +54,8 @@
       "description": "한국 ODA·국제원조 데이터·개발협력 문서·KOICA 규정 조사",
       "url": "https://github.com/amnotyoung/oda-intelligence-plugin",
       "filters": [
-        "ai"
+        "ai",
+        "development"
       ],
       "meta": "AI·업무",
       "note": "",
@@ -85,7 +96,8 @@
       "description": "사업 목록에서 편집 가능한 PPTX·PDF 지도 생성",
       "url": "https://github.com/amnotyoung/koica-project-map",
       "filters": [
-        "automation"
+        "automation",
+        "development"
       ],
       "meta": "자동화·체험",
       "note": "",
@@ -97,7 +109,8 @@
       "description": "피지 수자원 사업을 통해 협력을 배우는 1–2시간 내러티브 게임",
       "url": "https://amnotyoung.itch.io/aid-world",
       "filters": [
-        "automation"
+        "automation",
+        "development"
       ],
       "meta": "자동화·체험",
       "note": "",
@@ -107,6 +120,22 @@
           "label": "소스"
         }
       ]
+    },
+    {
+      "id": "koica-project-appraisal",
+      "title": "KOICA 사업 심사 분석 도구",
+      "description": "예비조사 보고서의 모의 심사를 위한 비공식 Streamlit 분석 도구",
+      "url": "https://github.com/amnotyoung/koica-project-appraisal",
+      "filters": ["development"],
+      "meta": "사업 심사·로컬 실행"
+    },
+    {
+      "id": "odagame",
+      "title": "KOICA 해외사무소장 시뮬레이터",
+      "description": "해외사무소 운영과 개발협력 사업관리를 체험하는 텍스트 선택형 게임",
+      "url": "https://github.com/amnotyoung/odagame",
+      "filters": ["development", "automation"],
+      "meta": "체험·로컬 실행"
     },
     {
       "id": "koica-campus",

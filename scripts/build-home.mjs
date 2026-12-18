@@ -6,8 +6,9 @@ import { fileURLToPath } from 'node:url';
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const read = path => JSON.parse(readFileSync(resolve(root, path), 'utf8'));
 const courses = read('data/courses.json');
-const { repositories } = read('data/collections.json');
-const { summaries, practicePages = [] } = read('data/home.json');
+const { repositories, publishedPages = [] } = read('data/collections.json');
+const { summaries } = read('data/home.json');
+const practicePages = publishedPages.filter(page => page.homeCategory === 'course');
 const escape = value => String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 const courseMeta = course => {
   const stat = ['weeks', 'chapters', 'modules', 'slides'].map(unit => course.stats?.find(stat => stat.label === unit)).find(Boolean);
